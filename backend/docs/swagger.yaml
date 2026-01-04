@@ -1,0 +1,232 @@
+basePath: /
+definitions:
+  dto.CreatePlanRequest:
+    properties:
+      agentId:
+        type: integer
+      chatRecords:
+        items:
+          type: string
+        type: array
+      description:
+        type: string
+    required:
+    - agentId
+    - description
+    type: object
+  dto.UpdateTaskStatusRequest:
+    properties:
+      status:
+        enum:
+        - pending
+        - in_progress
+        - completed
+        - cancelled
+        type: string
+    required:
+    - status
+    type: object
+  dto.WeChatLoginRequest:
+    properties:
+      code:
+        type: string
+    required:
+    - code
+    type: object
+  response.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: AI 驱动的任务管理系统 API
+  title: AI Task Management API
+  version: "1.0"
+paths:
+  /api/agents:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 获取 Agent 列表
+      tags:
+      - Agent
+  /api/auth/wechat/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 登录请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.WeChatLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 微信小程序登录
+      tags:
+      - 认证
+  /api/plans:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取计划列表
+      tags:
+      - 计划
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 创建计划请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePlanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建计划
+      tags:
+      - 计划
+  /api/plans/{id}:
+    get:
+      parameters:
+      - description: 计划ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取计划详情
+      tags:
+      - 计划
+  /api/plans/{id}/complete:
+    post:
+      parameters:
+      - description: 计划ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 完成计划
+      tags:
+      - 计划
+  /api/tasks:
+    get:
+      parameters:
+      - description: 日期 (YYYY-MM-DD)
+        in: query
+        name: date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取任务列表
+      tags:
+      - 任务
+  /api/tasks/{id}:
+    get:
+      parameters:
+      - description: 任务ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取任务详情
+      tags:
+      - 任务
+  /api/tasks/{id}/status:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 任务ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateTaskStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 更新任务状态
+      tags:
+      - 任务
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

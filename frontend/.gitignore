@@ -1,0 +1,39 @@
+node_modules/
+dist/
+unpackage/
+.DS_Store
+*.log
+.env.local
+.vscode/
+.idea/
+
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+*.local
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript compilation artifacts
+*.js
+*.js.map
+!*.d.ts.js
+
+# TypeScript cache directory
+dist/.tscache/
